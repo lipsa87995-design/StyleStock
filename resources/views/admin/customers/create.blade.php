@@ -1,0 +1,56 @@
+@extends('layouts.admin')
+
+@section('title', 'Add Customer')
+@section('page_title', 'Register New Customer')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Customer Details</span>
+                <a href="{{ route('admin.customers.index') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left me-1"></i> Back to List</a>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ route('admin.customers.store') }}" method="POST">
+                    @csrf
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Customer Full Name <span class="text-danger">*</span></label>
+                            <input type="text" name="customer_name" class="form-control" placeholder="e.g. Pooja Verma" value="{{ old('customer_name') }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                            <input type="text" name="phone" class="form-control" placeholder="e.g. 9819922334" value="{{ old('phone') }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="e.g. pooja@example.com" value="{{ old('email') }}">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Address</label>
+                            <textarea name="address" class="form-control" rows="2" placeholder="Street / Residence address">{{ old('address') }}</textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">City</label>
+                            <input type="text" name="city" class="form-control" placeholder="City" value="{{ old('city') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">State</label>
+                            <input type="text" name="state" class="form-control" placeholder="State" value="{{ old('state') }}">
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
+                        <a href="{{ route('admin.customers.index') }}" class="btn btn-light border px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold"><i class="fa-solid fa-check me-1"></i> Save Customer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
